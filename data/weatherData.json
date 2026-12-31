@@ -1,0 +1,32 @@
+[
+    {
+        "city": "Astana",
+        "countryCode": "KZ",
+        "latitude": 51.1694,
+        "longitude": 71.4491,
+        "temperatureC": -8,
+        "description": "Cloudy",
+        "humidity": 70,
+        "windSpeedMps": 4.5
+    },
+    {
+        "city": "Almaty",
+        "countryCode": "KZ",
+        "latitude": 43.2389,
+        "longitude": 76.9456,
+        "temperatureC": 5,
+        "description": "Sunny",
+        "humidity": 55,
+        "windSpeedMps": 2.5
+    },
+    {
+        "city": "Shymkent",
+        "countryCode": "KZ",
+        "latitude": 42.3417,
+        "longitude": 69.5901,
+        "temperatureC": 10,
+        "description": "Partly cloudy",
+        "humidity": 45,
+        "windSpeedMps": 3.2
+    }
+]
