@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple weather application for selected cities.">
+    <title>Weather — City Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">CITY WEATHER</p>
+            <h1>Weather API.</h1>
+        </section>
+
+        <section class="selector-panel" aria-labelledby="city-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LOCATION</p>
+                    <h2 id="city-heading">Choose a city</h2>
+                </div>
+            </div>
+
+            <label for="city-select">Available cities</label>
+            <div class="selector-row">
+                <select id="city-select" aria-describedby="selection-help">
+                    <option value="">Loading cities...</option>
+                </select>
+                <button id="load-weather" class="button button-primary" type="button">Show weather</button>
+            </div>
+            <p id="page-error" class="message message-error" role="alert" hidden></p>
+        </section>
+
+        <section id="weather-section" class="weather-section" aria-live="polite" hidden>
+            <div class="section-heading weather-heading">
+                <div>
+                    <p class="eyebrow">LATEST OBSERVATION</p>
+                    <h2 id="weather-city">Weather</h2>
+                    <p id="weather-location" class="muted"></p>
+                </div>
+                <button id="info-button" class="button button-secondary" type="button" aria-expanded="false"
+                    aria-controls="city-info">
+                    City information
+                </button>
+            </div>
+
+            <div class="weather-card">
+                <div class="weather-main">
+                    <div>
+                        <p class="weather-label">Temperature</p>
+                        <p class="temperature"><span id="temperature">--</span><span class="degree">°C</span></p>
+                        <p id="description" class="weather-description">--</p>
+                    </div>
+                    <div class="weather-symbol" aria-hidden="true">☁</div>
+                </div>
+                <div class="weather-details">
+                    <article class="detail">
+                        <span class="detail-label">Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </article>
+                    <article class="detail">
+                        <span class="detail-label">Wind speed</span>
+                        <strong id="wind">-- m/s</strong>
+                    </article>
+                </div>
+            </div>
+
+            <section id="city-info" class="info-panel" hidden>
+                <div>
+                    <p class="eyebrow">CITY DETAILS</p>
+                    <h3 id="info-city">City information</h3>
+                </div>
+                <dl class="info-grid">
+                    <div>
+                        <dt>Country code</dt>
+                        <dd id="info-country">--</dd>
+                    </div>
+                    <div>
+                        <dt>Latitude</dt>
+                        <dd id="info-latitude">--</dd>
+                    </div>
+                    <div>
+                        <dt>Longitude</dt>
+                        <dd id="info-longitude">--</dd>
+                    </div>
+                </dl>
+            </section>
+        </section>
+
+        <section class="empty-state" id="empty-state">
+            <h2>Your city goes here</h2>
+            <p>Select a city above to see its latest weather observation.</p>
+        </section>
+
+        <section class="add-weather-panel" aria-labelledby="add-weather-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEW OBSERVATION</p>
+                    <h2 id="add-weather-heading">Add new weather</h2>
+                </div>
+            </div>
+            <form id="add-weather-form">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="new-city">City</label>
+                        <select id="new-city" name="city" required>
+                            <option value="">Select a city...</option>
+                            <option value="Astana">Astana</option>
+                            <option value="Almaty">Almaty</option>
+                            <option value="Shymkent">Shymkent</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="new-temperature">Temperature (°C)</label>
+                        <input id="new-temperature" name="temperatureC" type="number" step="any" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="new-description">Description</label>
+                        <input id="new-description" name="description" type="text" placeholder="e.g. Cloudy" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="new-humidity">Humidity (%)</label>
+                        <input id="new-humidity" name="humidity" type="number" min="0" max="100" step="any" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="new-wind">Wind speed (m/s)</label>
+                        <input id="new-wind" name="windSpeedMps" type="number" min="0" step="any" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="submit-weather" class="button button-primary" type="submit">Add observation</button>
+                    <p id="post-message" class="form-message" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -4,13 +4,14 @@ const router = express.Router();
 const weatherController = require("../controller/weatherController");
 const validateWeather = require("../middleware/validateWeather")
 
-// GET weather
 router.get("/weather", weatherController.getWeather)
 
-// GET city information
 router.get("/cities/:city", weatherController.getCity);
 
-// POST weather
 router.post("/weather", validateWeather, weatherController.addWeather);
+
+router.get("/test-error", (req, res, next) => {
+    next(new Error("This is a test error"));
+});
 
 module.exports = router;
