@@ -10,8 +10,4 @@ router.get("/cities/:city", weatherController.getCity);
 
 router.post("/weather", validateWeather, weatherController.addWeather);
 
-router.get("/test-error", (req, res, next) => {
-    next(new Error("This is a test error"));
-});
-
 module.exports = router;
